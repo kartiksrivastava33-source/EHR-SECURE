@@ -14,7 +14,7 @@ def generate_and_store_embeddings():
     model = SentenceTransformer('NeuML/bioclinical-modernbert-base-embeddings')
     
     # Guardrail: Programmatically verify the output dimension is 768
-    if model.get_sentence_embedding_dimension() != 768:
+    if model.get_embedding_dimension() != 768:
         raise ValueError("CRITICAL DIMENSION MISMATCH: Model output does not match database vector(768).")
 
     # Increase batch size for network efficiency
